@@ -2,7 +2,319 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="w<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Турнирная сетка — Top list ufa</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #c9a84c; --gold2: #f0d080;
+  --dark: #08090d; --panel: #0f1219;
+  --border: #1a2030; --text: #c8d4ee; --dim: #44526a;
+}
+html, body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── PAGE ── */
+.page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+  position: relative;
+}
+.page::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.03) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events: none;
+}
+
+/* ── HEADER ── */
+header { text-align: center; margin-bottom: 32px; position: relative; z-index: 1; }
+.label { font-size: 11px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+h1 {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(28px, 5vw, 52px); letter-spacing: 6px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold), #7a5010);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1;
+}
+.sub { font-size: 12px; letter-spacing: 2px; color: var(--dim); margin-top: 6px; }
+.sub a { color: var(--gold); text-decoration: none; }
+.sub a:hover { text-decoration: underline; }
+.divider { width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 10px auto; }
+
+/* ── BRACKET: horizontal on desktop, vertical on mobile ── */
+.bracket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  gap: 0;
+}
+
+.side { display: flex; align-items: center; }
+
+.col-wrap { display: flex; flex-direction: column; }
+.col-label {
+  font-size: 9px; letter-spacing: 3px; color: var(--gold);
+  text-transform: uppercase; text-align: center;
+  margin-bottom: 6px; font-weight: 700;
+}
+.col { display: flex; flex-direction: column; justify-content: space-around; align-items: stretch; }
+
+/* ── MATCH ── */
+.match {
+  border: 1px solid var(--border);
+  border-radius: 5px; overflow: hidden;
+  margin: 4px 0;
+  width: clamp(130px, 16vw, 185px);
+}
+.match.final-match {
+  width: clamp(140px, 18vw, 200px);
+  margin: 0;
+}
+.match.final-match .slot { padding: 10px 12px; min-height: 36px; }
+.match.final-match .pname { font-size: clamp(11px, 1.4vw, 14px); }
+
+.slot {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 10px; background: var(--panel);
+  position: relative; min-height: 28px;
+  text-decoration: none; color: inherit;
+  transition: background .15s;
+}
+.slot::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--border); transition: background .15s;
+}
+.slot + .slot { border-top: 1px solid var(--border); }
+a.slot:hover { background: #141a28; }
+a.slot:hover::before { background: var(--gold); }
+a.slot:hover .pname { color: var(--gold2); }
+
+.pseed { font-size: clamp(8px, 1vw, 10px); color: var(--dim); min-width: 13px; text-align: right; font-weight: 700; flex-shrink: 0; }
+.pname { font-size: clamp(10px, 1.2vw, 13px); font-weight: 600; letter-spacing: .3px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-icon { font-size: 9px; color: #4a9eca; flex-shrink: 0; }
+
+/* ── CONNECTORS ── */
+.conn { display: flex; flex-direction: column; justify-content: space-around; width: 20px; align-self: stretch; flex-shrink: 0; }
+.conn svg { flex: 1; width: 20px; display: block; }
+.conn-single { width: 16px; flex-shrink: 0; align-self: stretch; display: flex; align-items: center; }
+.conn-single svg { width: 16px; height: 100%; display: block; }
+
+/* ── CENTER ── */
+.center {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 0 12px; gap: 12px;
+  min-width: clamp(150px, 18vw, 210px);
+  flex-shrink: 0;
+}
+.trophy { font-size: clamp(24px, 3vw, 36px); animation: glow 2.5s ease-in-out infinite; line-height: 1; }
+@keyframes glow {
+  0%,100% { filter: drop-shadow(0 0 6px rgba(201,168,76,.4)); }
+  50%      { filter: drop-shadow(0 0 18px rgba(201,168,76,.9)); }
+}
+.champ-label { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+.champ-box {
+  background: linear-gradient(135deg,#181200,#0a0b05);
+  border: 1px solid var(--gold); border-radius: 6px;
+  padding: 12px 18px; text-align: center; width: 100%;
+  box-shadow: 0 0 24px rgba(201,168,76,.13);
+}
+.champ-name {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(14px, 2vw, 20px); letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.champ-sub { font-size: 9px; color: var(--dim); letter-spacing: 2px; margin-top: 3px; }
+.final-label { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; text-align: center; margin-bottom: 5px; font-weight: 700; }
+
+.footer { text-align: center; margin-top: 20px; font-size: 10px; letter-spacing: 2px; color: var(--dim); position: relative; z-index: 1; }
+
+/* ════════════════════════════
+   MOBILE: vertical stacked
+════════════════════════════ */
+@media (max-width: 700px) {
+  .bracket { flex-direction: column; gap: 0; align-items: center; }
+  .side { flex-direction: column; align-items: center; width: 100%; }
+
+  /* hide horizontal connectors on mobile */
+  .conn, .conn-single { display: none; }
+
+  .col-wrap { width: 100%; }
+  .col { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .match { width: calc(50% - 6px); margin: 0; }
+  .match.final-match { width: calc(60%); }
+
+  .center { min-width: unset; width: 80%; padding: 16px 0; }
+
+  .round-arrow {
+    display: flex !important;
+    justify-content: center;
+    color: var(--dim);
+    font-size: 18px;
+    margin: 4px 0;
+    width: 100%;
+  }
+}
+.round-arrow { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="label">Турнир за топ 1 дуэлей в стиле рп</div>
+  <h1>Турнирная сетка</h1>
+  <div class="divider"></div>
+  <div class="sub">16 участников &nbsp;•&nbsp; by <a href="https://t.me/peredozov2" target="_blank">Top list ufa (@peredozov2)</a></div>
+</header>
+
+<div class="bracket" id="bracket"></div>
+<div class="footer">Нажмите на участника — перейти в Telegram</div>
+
+</div>
+<script>
+const players = [
+  { name: "Anastasia_Gradient", seed: 1,  tg: "APECTOBAH_ZA_MIHETIK" },
+  { name: "Orocu_DuoRose",      seed: 2,  tg: "orocu00" },
+  { name: "Re_Pressa",          seed: 3,  tg: "Sskllowww" },
+  { name: "Potap_NaTvinke",     seed: 4,  tg: "JustRichTag" },
+  { name: "Kot_Tokaew",         seed: 5,  tg: "Kot_Tokaevs" },
+  { name: "ghost_mollwezzo",    seed: 6,  tg: "xxzzmq0" },
+  { name: "Prince Astramov ✊", seed: 7,  tg: "sex_palma" },
+  { name: "Kamaz_Gradient",     seed: 8,  tg: "deadspicee" },
+  { name: "Paracetamol_Kill",   seed: 9,  tg: "Kiora106" },
+  { name: "Rocket_Kramsize",    seed: 10, tg: "kramsizee" },
+  { name: "Bogdan_DuoMaga",     seed: 11, tg: "eglepa1" },
+  { name: "Undefeated invizz",  seed: 12, tg: "werssqa" },
+  { name: "Potap_NaTvinke",     seed: 13, tg: "JustRichTag" },
+  { name: "God_Mvp",            seed: 14, tg: "prime2231" },
+  { name: "Maksim_Miromanov",   seed: 15, tg: "maksimyskao" },
+  { name: "AUGUST_GRADIENT",    seed: 16, tg: "godIikemindset" },
+];
+
+function emptySlot() { return { name: "TBD", seed: "", tg: null }; }
+const rounds = [
+  Array.from({length:8}, (_,i) => ([{...players[i*2]},{...players[i*2+1]}])),
+  Array.from({length:4}, () => ([emptySlot(),emptySlot()])),
+  Array.from({length:2}, () => ([emptySlot(),emptySlot()])),
+  [[emptySlot(),emptySlot()]]
+];
+
+function makeSlotEl(slot) {
+  const tag = slot.tg ? 'a' : 'div';
+  const el = document.createElement(tag);
+  el.className = 'slot';
+  if (slot.tg) { el.href = `https://t.me/${slot.tg}`; el.target = '_blank'; el.rel = 'noopener'; }
+  if (slot.seed !== '') {
+    const s = document.createElement('span'); s.className = 'pseed'; s.textContent = slot.seed; el.appendChild(s);
+  }
+  const n = document.createElement('span'); n.className = 'pname'; n.textContent = slot.name; el.appendChild(n);
+  if (slot.tg) { const ic = document.createElement('span'); ic.className = 'tg-icon'; ic.textContent = '✈'; el.appendChild(ic); }
+  return el;
+}
+
+function makeMatchEl(rIdx, mIdx, extraClass) {
+  const m = document.createElement('div');
+  m.className = 'match' + (extraClass ? ' '+extraClass : '');
+  rounds[rIdx][mIdx].forEach(slot => m.appendChild(makeSlotEl(slot)));
+  return m;
+}
+
+function makeColWrap(rIdx, indices, label, gap) {
+  const wrap = document.createElement('div'); wrap.className = 'col-wrap';
+  const lbl = document.createElement('div'); lbl.className = 'col-label'; lbl.textContent = label; wrap.appendChild(lbl);
+  const col = document.createElement('div'); col.className = 'col'; col.style.gap = gap+'px';
+  indices.forEach(mi => col.appendChild(makeMatchEl(rIdx, mi)));
+  wrap.appendChild(col);
+  return wrap;
+}
+
+function makeConn(matchCount, dir) {
+  const wrap = document.createElement('div'); wrap.className = 'conn';
+  const slotH = 28, matchH = slotH*2+1, matchGap = 8, totalMatch = matchH + matchGap;
+  const h = matchCount * totalMatch;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',`0 0 20 ${h}`); svg.setAttribute('preserveAspectRatio','none'); svg.style.height='100%';
+  for (let i = 0; i < matchCount; i += 2) {
+    const y1 = i*totalMatch + matchH/2, y2 = (i+1)*totalMatch + matchH/2, ym = (y1+y2)/2;
+    const d = dir==='right' ? `M0,${y1} L10,${y1} L10,${y2} M10,${ym} L20,${ym}` : `M20,${y1} L10,${y1} L10,${y2} M10,${ym} L0,${ym}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d); path.setAttribute('fill','none'); path.setAttribute('stroke','#2a3450'); path.setAttribute('stroke-width','1.5');
+    svg.appendChild(path);
+  }
+  wrap.appendChild(svg); return wrap;
+}
+
+function makeSingleConn() {
+  const wrap = document.createElement('div'); wrap.className = 'conn-single';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 16 60'); svg.setAttribute('preserveAspectRatio','none'); svg.style.width='16px'; svg.style.height='100%';
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1','0'); line.setAttribute('y1','30'); line.setAttribute('x2','16'); line.setAttribute('y2','30');
+  line.setAttribute('stroke','#2a3450'); line.setAttribute('stroke-width','1.5');
+  svg.appendChild(line); wrap.appendChild(svg); return wrap;
+}
+
+function makeArrow() {
+  const d = document.createElement('div'); d.className = 'round-arrow'; d.textContent = '↓'; return d;
+}
+
+function render() {
+  const bracket = document.getElementById('bracket');
+  bracket.innerHTML = '';
+
+  // LEFT
+  const left = document.createElement('div'); left.className = 'side';
+  left.appendChild(makeColWrap(0,[0,1,2,3],'1/8 финала',8));
+  left.appendChild(makeConn(4,'right'));
+  left.appendChild(makeColWrap(1,[0,1],'Четвертьфинал',24));
+  left.appendChild(makeConn(2,'right'));
+  left.appendChild(makeColWrap(2,[0],'Полуфинал',0));
+  left.appendChild(makeSingleConn());
+  bracket.appendChild(left);
+
+  // CENTER
+  const center = document.createElement('div'); center.className = 'center';
+  center.innerHTML = `
+    <div class="trophy">🏆</div>
+    <div class="champ-label">Чемпион</div>
+    <div class="champ-box">
+      <div class="champ-name">—</div>
+      <div class="champ-sub">Ждём финала</div>
+    </div>
+    <div class="final-label">Финал</div>
+  `;
+  center.appendChild(makeMatchEl(3,0,'final-match'));
+  bracket.appendChild(center);
+
+  // RIGHT
+  const right = document.createElement('div'); right.className = 'side';
+  right.appendChild(makeSingleConn());
+  right.appendChild(makeColWrap(2,[1],'Полуфинал',0));
+  right.appendChild(makeConn(2,'left'));
+  right.appendChild(makeColWrap(1,[2,3],'Четвертьфинал',24));
+  right.appendChild(makeConn(4,'left'));
+  right.appendChild(makeColWrap(0,[4,5,6,7],'1/8 финала',8));
+  bracket.appendChild(right);
+}
+
+render();
+</script>
+</body>
+</html>
+idth=device-width, initial-scale=1.0">
 <title>Турнирная сетка — Top list ufa</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
